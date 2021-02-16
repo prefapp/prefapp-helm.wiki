@@ -9,7 +9,7 @@ The documentation of this library is divided based on its main functionalities:
 - [Stash](Stash)
 
 ## Usage
-To get started using Prefapp-helm you just have to add the *dependency* to your *Chart*:
+To get started using Prefapp-helm you just have to add the *dependency* to your `Chart.yaml`:
 ```
 dependencies:
 - name: prefapp-helm
