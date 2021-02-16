@@ -3,7 +3,7 @@
   - [Render](Render)
     - [Deployment](Render-deployment)
     - [Service](Render-service)
-    - Configmap
+    - [Configmap](Render-configmap)
     - Secret
     - Ingress
   - [Override](Override)
