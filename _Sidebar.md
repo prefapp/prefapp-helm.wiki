@@ -3,6 +3,9 @@
   - [Render](Render)
     - [Deployment](Render-deployment)
     - [Service](Render-service)
+    - Configmap
+    - Secret
+    - Ingress
   - [Override](Override)
   - [Stash](Stash)
 - Chart examples
