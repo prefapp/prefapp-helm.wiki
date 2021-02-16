@@ -1,5 +1,7 @@
+#WIP
 Dictionary merges are possible on helm templates.
 
+# Override example
 ```
 #BASE
 {{ define "nginx.base.pod"  }}
