@@ -1,5 +1,5 @@
 - [Home](Home)
-- [Library features]
+- Library features
   - [Render](Render)
     - [Deployment](Render-deployment)
     - [Service](Render-service)
