@@ -3,5 +3,18 @@ Welcome to the prefapp-helm wiki! In this section you can find documentation on 
 The documentation of this library is divided based on its main functionalities:
 
 - [Render](Render)
+  - [Deployment](Render-deployment)
+  - [Service](Render-service)
 - [Override](Override)
 - [Stash](Stash)
+
+## Usage
+To get started using Prefapp-helm you just have to add the *dependency* to your *Chart*:
+```
+dependencies:
+- name: prefapp-helm
+  repository: https://prefapp.github.io/prefapp-helm
+  version: 0.0.3
+```
+
+You can find some artifact examples in this [link]()
