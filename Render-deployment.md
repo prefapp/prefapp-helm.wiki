@@ -1,4 +1,5 @@
 # Basic structure
+To render our Kubernetes deployments, Prefapp-helm uses `ph.deployment.render `, which expects the following object structure:
 ```yaml
 name: <name_of_the_deployment>
 selector:  <selectors>
@@ -66,7 +67,7 @@ env_values_configmap:
         VAR_NAME2: CONFIG_NAME2
 ```
 
-# Deployment example
+# ph.deployment.render example
 ```
 # deploy.yaml
 {{ define "frontend.deploy.data"  }}
