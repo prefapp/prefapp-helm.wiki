@@ -1,7 +1,5 @@
-### Deployment
+# Basic structure
 ```yaml
-{{- define "foo.deploy.data" -}}
-
 name: <name_of_the_deployment>
 selector:  <selectors>
 annotations: <anotations>
@@ -13,14 +11,10 @@ containers:
     command:  ...
     ...
     ports: ...
-
-{{- end -}}
-
-{{ include "ph.deployment.render" (include "foo.deploy.data" . | fromYaml ) }}
 ```
 
 Prefapp-helm-render uses the same nomenclature as the standard k8s artifact, with the following exceptions:
-#### ports
+## ports
 Instead of:
 ```
 ports:
@@ -33,16 +27,16 @@ ports:
 ```
 This decision will be explained in detail in the [Render-service](Render-service) documentation.
 
-#### env
-The render expects the environment values to be added in 4 different ways:
-##### env_literal
+## env
+The render expects the environment values to be added in 4 different ways (all of them can be combined):
+### env_literal
 ```
 env_literal:
   VAR_NAME1: "value1"
   VAR_NAME2: "value2"
 ```
 
-##### envFrom
+### envFrom
 ```
 envFrom:
   configmaps:
@@ -54,7 +48,7 @@ envFrom:
     - <secret_artifact_name2>
 ```
 
-##### env_values_secret
+### env_values_secret
 ```
 env_values_secret:
   - secret: <secret_artifact_name>
@@ -63,13 +57,38 @@ env_values_secret:
       VAR_NAME2: SECRET_NAME2
 ```
 
-#### env_values_configmap
+### env_values_configmap
 ```
 env_values_configmap:
   - configmap: <configmap_artifact_name>
       values:
         VAR_NAME1: CONFIG_NAME1
         VAR_NAME2: CONFIG_NAME2
+```
+
+# Deployment example
+```
+# deploy.yaml
+{{ define "frontend.deploy.data"  }}
+name: despregue-{{ .Release.Name }}-php
+selector: {{ .Values.selector_meiga | toYaml | nindent 2}}
+replicas: 1
+
+containers:
+- name: app-php
+  image: {{ .Values.imagenes.frontend }}
+  env_values_secret:
+  - secret: {{ .Release.Name }}-secrets
+    values:
+      MYSQL_PASSWORD: root-password
+  envFrom:
+    configmaps:
+    - {{ .Release.Name }}-config
+  command: ["php", "-S", "0.0.0.0:80"]
+  ports: {{ .Values.ports | toYaml | nindent 6 }}
+
+{{- end }}
+{{ include "ph.deployment.render" (include "frontend.deploy.data" . | fromYaml )  }}
 ```
 
 
