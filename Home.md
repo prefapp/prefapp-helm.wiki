@@ -2,11 +2,16 @@ Welcome to the prefapp-helm wiki! In this section you can find documentation on 
 
 The documentation of this library is divided based on its main functionalities:
 
-- [Render](Render)
-  - [Deployment](Render-deployment)
-  - [Service](Render-service)
-- [Override](Override)
-- [Stash](Stash)
+  - [Render](Render)
+    - [Deployment](Render-deployment)
+    - [Service](Render-service)
+    - Configmap
+    - Secret
+    - Ingress
+  - [Override](Override)
+  - [Stash](Stash)
+
+
 
 ## Usage
 To get started using Prefapp-helm you just have to add the *dependency* to your `Chart.yaml`:
@@ -17,4 +22,8 @@ dependencies:
   version: 0.0.3
 ```
 
-You can find some artifact examples in this [link]()
+You can find some artifact examples in this section:
+- Chart examples
+  - Render Deploy-Service
+  - Render Deploy-Configmap
+  - Override
