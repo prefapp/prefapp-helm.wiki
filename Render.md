@@ -1,5 +1,7 @@
-Renders are chart helpers that receive an object and produce the appropriate standard k8s artifact.
+# Introduction
+Renders are chart helpers that receive an object and produce the appropriate standard k8s artifact. Instead of writing the hole Kubernetes structure for each artifact, prefapp-helm allows the programer to create simpler object defining the artifacts and apply a specific render to *inflate* our yaml and create a standard k8s artifact conforming to the kubernetes API of the release environment.
 
+## Example
 Here is an example of a minimal deploy using Prefapp-helm render:
 ```yaml
 {{- define "my.deploy.data" -}}
@@ -52,9 +54,19 @@ spec:
       volumes:
 ```
 
-There is a different render for each of the kubernetes artifact: *ph.deployment.render*, *ph.service.render*, *ph.configmap.render*...
+## Available renders
+There is a different render for each of the kubernetes artifact: 
+- [ph.configmap.render](Render-configmap)
+- ph.cronjob.render
+- [ph.deployment.artifact](Render-deployment)
+- ph.ingress.render
+- ph.job.render
+- ph.pod.render
+- ph.pvc.render
+- ph.secret.render
+- [ph.service.render](Render-service)
 
-## Structure
+# Structure
 The prefapp-helm-render expects an object with the following structure:
 
 
