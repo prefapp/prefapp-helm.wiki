@@ -2,6 +2,6 @@ Welcome to the prefapp-helm wiki! In this section you can find documentation on 
 
 We will divide the documentation of this library based on its functionality:
 
-- Render
-- Override
+- [Render](Render)
+- [Override](Override)
 - Stash
