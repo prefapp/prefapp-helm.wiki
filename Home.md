@@ -22,8 +22,8 @@ dependencies:
   version: 0.0.3
 ```
 
-You can find some artifact examples in this section:
-- Chart examples
-  - Render Deploy-Service
-  - Render Deploy-Configmap
-  - Override
+You can find some chart examples in this section:
+- [Chart examples]()
+  - [Render Deploy-Service]()
+  - [Render Deploy-Configmap]()
+  - [Override]()
