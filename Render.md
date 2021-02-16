@@ -68,7 +68,24 @@ There is a different render for each of the kubernetes artifact:
 
 # Structure
 The prefapp-helm-render expects an object with the following structure:
+```
+#metadata
+name:
+labels:
+anotations:
+...
 
+#selector
+selector: 
+
+#artifact-specific object
+ports: #service
+containers: #deployment
+data: #configmap
+...
+```
+
+The objects use the standard kubernetes nomenclature, although there are a few exceptions.
 
 
 
