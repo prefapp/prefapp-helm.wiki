@@ -1,5 +1,11 @@
 - [Home](Home)
-- Library functions
+- [Library features](Library-features)
   - [Render](Render)
+    - [Deployment](Render-deployment)
+    - [Service](Render-service)
   - [Override](Override)
   - [Stash](Stash)
+- Chart examples
+  - Render Deploy-Service
+  - Render Deploy-Configmap
+  - Override
