@@ -42,7 +42,7 @@ containers:
 ```
 
 
-# ph.service.render example
+# Example of ph.service.render
 ```yaml
 {{ define "frontend.service.data"  }}
 name: servizo-{{ .Release.Name }}-php
