@@ -67,7 +67,7 @@ env_values_configmap:
         VAR_NAME2: CONFIG_NAME2
 ```
 
-# ph.deployment.render example
+# Example of ph.deployment.render
 ```
 # deploy.yaml
 {{ define "frontend.deploy.data"  }}
