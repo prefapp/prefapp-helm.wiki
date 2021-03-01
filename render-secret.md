@@ -11,7 +11,6 @@ data:
 ```yaml
 {{ define "mysecret.secret.data"  }}
 name: {{ .Release.Name }}-secrets
-type: Opaque
 data:
   password: {{ .Values.secret}}
 
