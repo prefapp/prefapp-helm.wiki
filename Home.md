@@ -6,8 +6,8 @@ The documentation of this library is divided based on its main functionalities:
     - [Deployment](Render-deployment)
     - [Service](Render-service)
     - [Configmap](Render-configmap)
-    - Secret
-    - Ingress
+    - [Secret](render-secret)
+    - [Ingress](render-ingress)
   - [Override](Override)
   - [Stash](Stash)
 
