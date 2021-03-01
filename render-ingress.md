@@ -1,4 +1,4 @@
-#Basic structure
+# Basic structure
 ```yaml
 name: <ingress_name>
 rules_path:
@@ -7,9 +7,8 @@ rules_path:
   port:  <ingress_port>
 ```
 
-#Example ingress
+# Example ingress
 
-# ingress.yaml
 ```yaml
 {{- define "myingress.ingress.data" -}}
 name: {{ .Release.Name }}-ingress
