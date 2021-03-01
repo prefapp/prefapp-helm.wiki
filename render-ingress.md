@@ -10,6 +10,7 @@ rules_path:
 #Example ingress
 
 # ingress.yaml
+```yaml
 {{- define "myingress.ingress.data" -}}
 name: {{ .Release.Name }}-ingress
 rules_path:
@@ -18,3 +19,4 @@ rules_path:
   port: 80
 {{- end -}}
 {{ include "ph.ingress.render" (include "myingress.ingress.data" . | fromYaml )  }}
+```
