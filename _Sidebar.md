@@ -4,8 +4,8 @@
     - [Deployment](Render-deployment)
     - [Service](Render-service)
     - [Configmap](Render-configmap)
-    - Secret
-    - Ingress
+    - [Secret](Render-Secret)
+    - [Ingress](Render-Ingress)
   - [Override](Override)
   - [Stash](Stash)
 - Chart examples
