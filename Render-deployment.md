@@ -3,6 +3,10 @@
 name: <name_of_the_deployment>
 selector:  <selectors>
 annotations: <anotations>
+replicas: <n_replicas>
+containers:
+  - name: <name_of_the_container>
+    image: ...
     command:  ...
     ...
     ports: ...
@@ -13,6 +17,12 @@ Prefapp-helm-render uses the same nomenclature as the standard k8s artifact, wit
 Instead of:
 ```
 ports:
+  - containerPort: 80
+```
+The render expects:
+```
+ports:
+  - pod: 80
 ```
 This decision will be explained in detail in the [Render-service](Render-service) documentation.
 
