@@ -6,6 +6,7 @@
     - [Configmap](Render-configmap)
     - [Secret](Render-Secret)
     - [Ingress](Render-Ingress)
+    - [Env helpers](Env-helpers)
   - [Override](Override)
   - [Stash](Stash)
 - Chart examples
