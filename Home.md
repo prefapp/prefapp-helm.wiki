@@ -8,6 +8,7 @@ The documentation of this library is divided based on its main functionalities:
     - [Configmap](Render-configmap)
     - [Secret](render-secret)
     - [Ingress](render-ingress)
+    - [ServiceAccount](service-account)
   - [Override](Override)
   - [Stash](Stash)
 
