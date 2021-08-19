@@ -2,7 +2,7 @@
 name: <sa-name>
 annotations: {} # optional 
 labels: {} # optional
-automountServiceAccountToken: <bool> # default false
+automountServiceAccountToken: <bool> # default true
 imagePullSecrets: [] # l => name of the secret
 secrets: [] # l =>  name of the secret
 
@@ -25,6 +25,6 @@ imagePullSecrets:
   - secret-image-pull2
 {{ end }}
 
-{{ include "ph.sa.render" (include "myingress.ingress.data" . | fromYaml )  }}
+{{ include "ph.sa.render" (include "my-sa.data" . | fromYaml )  }}
 
 ```
