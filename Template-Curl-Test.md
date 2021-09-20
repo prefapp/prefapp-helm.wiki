@@ -1,8 +1,8 @@
-- The goal of this PR is to close issue: https://github.com/prefapp/demo-state/issues/297
-- The idea of these new feature is to share a curl test template between multiple umbrella charts by storing it in prefapp-helm.
-- The template is called `ph.curl_test.template` and it uses `ph.test.render` underneath.
+This template is called `ph.curl_test.template` and it uses `ph.test.render` underneath.
 
-Here is an example of how to use it (it will be placed in the wiki after this PR is approved and merged):
+It sets up a helm test that runs a curl to ensure the app is working.
+
+Here is an example of how to use it:
 ```
 
 # file: <chart_name>/templates/tests/curl_info.yaml
@@ -58,5 +58,12 @@ spec:
   restartPolicy: Never
   imagePullSecrets: 
   volumes:
+
+```
+
+
+If you want to make several curl tests, you could use this template in a loop:
+```
+
 
 ```
