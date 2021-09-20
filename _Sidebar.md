@@ -7,6 +7,9 @@
     - [Secret](Render-Secret)
     - [Ingress](Render-Ingress)
     - [Env helpers](Env-helpers)
+  - [Utils](Utils)
+    - [Templates](Templates)
+      - [Test_curl](Template-Curl-Test) 
   - [Override](Override)
   - [Stash](Stash)
 - Chart examples
