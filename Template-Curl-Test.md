@@ -1,6 +1,10 @@
 This template is called `ph.curl_test.template` and it uses `ph.test.render` underneath.
 
 It sets up a helm test that runs a curl to ensure the app is working.
+You can configure:
+  - The url
+  - The http method (GET[default], POST, PUT, DELETE...)
+  - Optional headers
 
 Here is an example of how to use it:
 ```
@@ -64,6 +68,42 @@ spec:
 
 If you want to make several curl tests, you could use this template in a loop:
 ```
+{{- define "test.curl_item.template" -}}
 
+{{ $test := .Values.__render__.test }}
+{{ $test_name := .Values.__render__.test_name }}
+
+name: {{ $test_name }}
+
+curl_options:
+  {{ with $test.headers }}
+  headers: {{ . | toYaml | nindent 4 }}
+  {{ end }}
+  
+  verb: {{ default "GET" $test.verbo }}
+
+  url: {{ $test.url }}
+
+{{- end -}}
+
+
+{{- define "test-curl.loop" -}}
+
+{{ range $k, $v := .Values.tests }}
+
+{{ $_ := set $.Values "__render__" (dict) }}
+{{ $_ := set $.Values.__render__ "test" $v }}
+{{ $_ := set $.Values.__render__ "test_name" $k }}
+
+---
+{{ include "ph.curl_test.template" (include "test.curl_item.template" $ | fromYaml ) }}
+
+{{ $_ := unset $.Values "__render__" }}
+
+{{ end }}
+
+{{- end -}}
+
+{{ include "test.curl.loop . }}
 
 ```
