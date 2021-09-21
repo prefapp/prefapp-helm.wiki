@@ -73,14 +73,14 @@ If you want to make several curl tests, you could use this template in a loop:
 {{ $test := .Values.__render__.test }}
 {{ $test_name := .Values.__render__.test_name }}
 
-name: {{ $test_name }}
+name: {{ .Release.Name}}-{{.Chart.Name }}-t-{{ $test_name }}
 
 curl_options:
   {{ with $test.headers }}
   headers: {{ . | toYaml | nindent 4 }}
   {{ end }}
   
-  verb: {{ default "GET" $test.verbo }}
+  verb: {{ default "GET" $test.verb }}
 
   url: {{ $test.url }}
 
@@ -89,7 +89,7 @@ curl_options:
 
 {{- define "test-curl.loop" -}}
 
-{{ range $k, $v := .Values.tests }}
+{{ range $k, $v := .Values.curl_tests }}
 
 {{ $_ := set $.Values "__render__" (dict) }}
 {{ $_ := set $.Values.__render__ "test" $v }}
@@ -104,6 +104,25 @@ curl_options:
 
 {{- end -}}
 
-{{ include "test.curl.loop . }}
+{{ include "test-curl.loop" . }}
 
+```
+
+Here is a values example:
+```
+curl_tests:
+  test_texts:
+    url: /texts
+  
+  test_places:
+    headers:
+      - "Content-Type: json"
+    verb: "POST"
+    url: /places
+  
+  test_web:
+    headers:
+      - "Content-Type: text/html"
+    verb: "PUT"
+    url: /
 ```
